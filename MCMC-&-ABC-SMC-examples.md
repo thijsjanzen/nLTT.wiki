@@ -55,6 +55,25 @@ ML$minimum
 ```
 So indeed, our tree was a bit deviant from expected, and our MCMC method has accurately inferred the correct parameter value.
 
+## ABC-SMC
+ABC-SMC is a particle filter approach, that starts by first generating N particles from the prior. In the following iterations, the algorithm selects a particle from the obtained distribution, perturbates it, and then simulates data using that parameter combination. If the obtained data is sufficiently similar to the observed data that we are trying to fit on, the parameter combination is accepted. As soon as N parameter combinations are accepted, these replace the prior, and the algorithm starts anew. As the number of iterations increases, the acceptance threshold approaches zero, such that the simulated data needs to be more and more similar to the observed data. More information can be found in Toni et al. (2009).
+
+As summary statistic we will make use of the nLTT, and for our threshold progression we have chosen for a decaying exponential, such that the threshold at iteration i is exp(-0.5 i). This ensures rapid convergence.
+As a sidenote: the example that we provide here is a perfect world example, in which we are only fitting a single parameter, with a model that can be simulated quickly. In general, convergence tends to require threshold values below exp(-4) = 0.01 (for the nLTT), which typically requires about 9 iterations. Furthermore, with a larger number of parameters, we advise to use a larger number of particles as well.
+
+To start the ABC-SMC we first have to define a prior generating function: to generate parameter values from the prior:
+```{r}
+prior_gen <- function() {
+  return ( rexp(n = 1, rate = 10) )
+}
+```
+Then, we have to specify our summary statistics function:
+```{r}
+statwrapper <- function(t) {
+  return(nLTTstat_exact(t, tree1, "abs"))
+}
+```
+
 
 
 
