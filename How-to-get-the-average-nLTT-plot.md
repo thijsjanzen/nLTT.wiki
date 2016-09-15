@@ -45,6 +45,11 @@ As a collection of timepoints:
 t <- nLTT::get_phylogeny_nltt_matrix(phylogeny1)
 knitr::kable(t)
 ```
+    |      time|         N|
+    |---------:|---------:|
+    | 0.0000000| 0.3333333|
+    | 0.6666667| 0.6666667|
+    | 1.0000000| 1.0000000|
 
 Plotting those timepoints:
 
@@ -56,11 +61,7 @@ qplot(
 )
 ```
 
-    |      time|         N|
-    |---------:|---------:|
-    | 0.0000000| 0.3333333|
-    | 0.6666667| 0.6666667|
-    | 1.0000000| 1.0000000|
+
 
 
 `phylogeny2` has longer tips:
