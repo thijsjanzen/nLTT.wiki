@@ -7,3 +7,5 @@
 [How to stretch an nLTT timepoints matrix](https://github.com/richelbilderbeek/nLTT/wiki/How-to-stretch-an-nLTT-timepoints-matrix)
 
 [Trees with a root edge](https://github.com/richelbilderbeek/nLTT/wiki/Trees-with-a-root-edge)
+
+[MCMC & ABC-SMC](https://github.com/richelbilderbeek/nLTT/wiki/MCMC-&-ABC-SMC-examples)
