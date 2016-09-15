@@ -84,6 +84,12 @@ t <- nLTT::get_phylogeny_nltt_matrix(phylogeny2)
 knitr::kable(t)
 ```
 
+    |      time|         N|
+    |---------:|---------:|
+    | 0.0000000| 0.3333333|
+    | 0.3333333| 0.6666667|
+    | 1.0000000| 1.0000000|
+
 Plotting those timepoints:
 
 ```{r}
