@@ -69,3 +69,8 @@ legend("topleft",c("trees1","trees2"),col=c("red","blue"),lty=1,lwd=2)
 ```
 ![combined average nLTT plots](http://i.imgur.com/J75zcFg.png) 
 
+# Rouding up
+
+That concludes the overview of the nLTT functionalities. For a thorough description on the use of the functions abc_smc_nltt, and mcmc_nltt we point you towards the original paper, where these methods were used to check the validity of the nLTT, and whether the nLTT could perform on par with likelihood estimation methods when applied in approximate Bayesian computation. You can find the paper here:
+
+Janzen, Thijs, Sebastian Höhna, and Rampal S. Etienne. "Approximate Bayesian computation of diversification rates from molecular phylogenies: introducing a new efficient summary statistic, the nLTT." Methods in Ecology and Evolution 6.5 (2015): 566-575. [link](http://onlinelibrary.wiley.com/doi/10.1111/2041-210X.12350/full)
