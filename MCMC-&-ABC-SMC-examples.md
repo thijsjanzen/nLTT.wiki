@@ -73,7 +73,27 @@ statwrapper <- function(t) {
   return(nLTTstat_exact(t, tree1, "abs"))
 }
 ```
-
+Lastly, we have to define a function that can simulate a tree, given a parameter value:
+```{r}
+treesim <- function(params) {
+    t <- TESS::tess.sim.taxa(n = 1,
+                             lambda = params[1],
+                             mu = 0.0, nTaxa = 100, max = 10)[[1]]
+    return (t)
+}
+```
+We are all set, and we can execute the ABC-SMC algorithm. Please be patient, this will take about 2 minutes to run:
+```{r}
+result_ABC <- abc_smc_nltt(tree = tree1,
+  statistics =  c(statwrapper), 
+  simulation_function = treesim, 
+  init_epsilon_values = 0.2,
+  prior_generating_function = prior_gen,
+  prior_density_function = prior_dens,
+  number_of_particles = 100, 
+  sigma = 0.05, 
+  stop_rate = 0.01)
+```
 
 
 
