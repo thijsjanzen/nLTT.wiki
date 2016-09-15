@@ -82,7 +82,7 @@ treesim <- function(params) {
     return (t)
 }
 ```
-We are all set, and we can execute the ABC-SMC algorithm. Please be patient, this will take about 2 minutes to run:
+We are all set, and we can execute the ABC-SMC algorithm. We set the acceptance rate relatively high (0.01), and the algorithm should run up until the 7th iteration. Please be patient, this will take about 2 minutes to run:
 ```{r}
 result_ABC <- abc_smc_nltt(tree = tree1,
   statistics =  c(statwrapper), 
@@ -94,6 +94,26 @@ result_ABC <- abc_smc_nltt(tree = tree1,
   sigma = 0.05, 
   stop_rate = 0.01)
 ```
+We can plot the resulting posterior distribution:
+```{r}
+hist(result_ABC)
+```
+![](http://i.imgur.com/TyhFc02.png)
+
+And calculate the mean and the 95% CI:
+```{r}
+mean(result_ABC)
+> 0.4643019
+coda::HPDinterval(as.mcmc(result_ABC))
+>        lower     upper
+> var1 0.3739878 0.6029208
+```
+So we find that our ABC-SMC method performed reasonably well - considering that we only used a limited number of particles, and stopped the algorithm relatively early. Nevertheless the Maximum Likelihood and MCMC estimates of lambda = 0.42 are within the 95% HPD interval, which is encouraging.
+
+###References
+Janzen, Thijs, Sebastian Höhna, and Rampal S. Etienne. "Approximate Bayesian computation of diversification rates from molecular phylogenies: introducing a new efficient summary statistic, the nLTT." Methods in Ecology and Evolution 6.5 (2015): 566-575.
+
+Toni, T., Welch, D., Strelkowa, N., Ipsen, A., & Stumpf, M. P. (2009). Approximate Bayesian computation scheme for parameter inference and model selection in dynamical systems. Journal of the Royal Society Interface, 6(31), 187-202.
 
 
 
