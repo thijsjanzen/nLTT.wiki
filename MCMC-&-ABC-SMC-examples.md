@@ -36,7 +36,8 @@ The output of the MCMC function is a coda object, and can readily be plotted:
 ```{r}
 plot(result)
 ```
-[MCMC_plot](http://i.imgur.com/kFY43ST.png)
+![](http://i.imgur.com/kFY43ST.png)
+
 Furthermore, we can calculate our mean estimate:
 ```{r}
 mean(result)
