@@ -10,3 +10,5 @@ And we provide some more background information, which can also be found (includ
 ###[How to stretch an nLTT timepoints matrix](https://github.com/richelbilderbeek/nLTT/wiki/How-to-stretch-an-nLTT-timepoints-matrix)
 ###[Trees with a root edge](https://github.com/richelbilderbeek/nLTT/wiki/Trees-with-a-root-edge)
 
+Furthermore, we provide some background information on the MCMC and ABC-SMC techniques used in the original paper describing the nLTT statistic:
+###[MCMC & ABC-SMC examples](https://github.com/richelbilderbeek/nLTT/wiki/MCMC-&-ABC-SMC-examples)
